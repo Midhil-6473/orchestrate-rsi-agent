@@ -1,0 +1,32 @@
+# Dataset (HackerRank starter data — not redistributed)
+dataset/
+output.csv
+
+# Traces and transcripts
+traces/
+code/traces/
+log.txt
+chat_transcript.zip
+agent-trace.zip
+code.zip
+
+# Secrets
+.env
+*.env
+*secret*
+*credential*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Node / Vite
+node_modules/
+dist/

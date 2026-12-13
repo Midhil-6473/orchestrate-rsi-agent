@@ -1,0 +1,31 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--bg:#F4F4F2;--card:#FCFCFA;--card2:#F0EFE9;--text:#23272F;--muted:#6B7280;--border:#E3E1DC;--sage:#2B6860;--sage2:#3E8B7E;--amber:#B7791F;--amberbg:#FBF0D9;--greenbg:#E2F0EA;--shadow:0 10px 30px rgba(35,39,47,.08),0 2px 8px rgba(35,39,47,.05);--mesh:radial-gradient(600px 260px at 12% -10%,rgba(62,139,126,.34),transparent 60%),radial-gradient(520px 240px at 88% -20%,rgba(183,121,31,.22),transparent 60%),linear-gradient(120deg,#E7EFEA,#F4F1E6 55%,#E9EFEA)}
+.dark{--bg:#23262B;--card:#2C3037;--card2:#343942;--text:#ECEEF1;--muted:#A7ADB8;--border:#3D424B;--sage:#6FB3A4;--sage2:#8CC6B8;--amber:#E0B25C;--amberbg:#3D3524;--greenbg:#263B35;--shadow:0 12px 32px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.2);--mesh:radial-gradient(600px 260px at 12% -10%,rgba(111,179,164,.26),transparent 60%),radial-gradient(520px 240px at 88% -20%,rgba(224,178,92,.16),transparent 60%),linear-gradient(120deg,#2A332F,#33302A 55%,#2B3136)}
+*{transition:background-color .45s ease,border-color .45s ease,color .3s ease}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(to bottom,black,transparent 42%)}
+.display{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+.mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+.lift{transition:transform .25s ease,box-shadow .25s ease,background-color .45s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(35,39,47,.14)}
+.hero{background:var(--mesh);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.chip-funded{background:var(--greenbg);color:var(--sage)} .chip-held{background:var(--amberbg);color:var(--amber)} .chip-pass{background:var(--greenbg);color:var(--sage)}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 14px;border-radius:12px;font-weight:600;color:var(--muted)}
+.navbtn:hover{background:var(--card2);color:var(--text)} .navbtn.active{background:var(--sage);color:#fff}
+.dark .navbtn.active{color:#17201D}
+.bar{height:10px;border-radius:999px;background:var(--card2);overflow:hidden}
+.bar>div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sage),var(--sage2));animation:fill 1.1s ease both}
+@keyframes fill{from{width:0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+.toggle{width:58px;height:30px;border-radius:999px;background:var(--card2);border:1px solid var(--border);position:relative;cursor:pointer;flex:none}
+.toggle span{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:12px;transition:left .35s cubic-bezier(.4,1.6,.4,1)}
+.dark .toggle span{left:31px}
+input,select{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:9px 12px;outline:none}
+input:focus,select:focus{border-color:var(--sage)}
+table{width:100%;border-collapse:collapse} th{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:10px 8px} td{padding:11px 8px;border-top:1px solid var(--border);font-size:14px}
+tr.rowhover:hover td{background:var(--card2)} tr.rowhover{cursor:pointer}
+.drawer{animation:slide .3s ease both}@keyframes slide{from{transform:translateX(24px);opacity:0}}
+.node{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--card);border:2px solid var(--sage);font-size:22px;box-shadow:var(--shadow)}
